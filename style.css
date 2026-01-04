@@ -1,0 +1,172 @@
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 90vh;
+  margin: 0;
+  font-family: 'VT323', monospace;
+  background-color: #414141;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Heading */
+#heading {
+  font-size: 56px;
+  letter-spacing: 4px;
+  color: #c4cfa3;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  text-shadow:
+    0 0 5px #c4cfa3,
+    0 0 15px #abb78a,
+    0 0 30px #595f43;
+  animation: glow 2s infinite ease-in-out;
+}
+
+@keyframes glow {
+  50% {
+    text-shadow:
+      0 0 15px #d8ddca,
+      0 0 30px #c4cfa3,
+      0 0 60px #abb78a;
+  }
+}
+
+/* Scores */
+.scores {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+#score, #highScore {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+#score { color: #abb78a; }
+#highScore { color: #d8ddca; display: none; }
+
+/* Game Board */
+#game-board {
+  display: grid;
+  grid-template-columns: repeat(20, 20px);
+  grid-template-rows: repeat(20, 20px);
+  margin: 5px;
+  border-radius: 100px;
+}
+
+.game-border-1 {
+  border: 10px solid #595f43;
+  border-radius: 30px;
+  box-shadow: inset 0 0 0 10px #595f43;
+}
+
+.game-border-2 {
+  border: 8px solid #abb78a;
+  border-radius: 26px;
+  box-shadow: inset 0 0 0 10px #abb78a;
+}
+
+.game-border-3 {
+  border: 30px solid #8b966c;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 5px #8b966c;
+  background-color: #c4cfa3;
+}
+
+/* Snake & Food */
+.snake {
+  background-color: #414141;
+  border: 1px dotted #5a5a5a;
+}
+
+.food {
+  background-color: #dedede;
+  border: 5px solid #999;
+}
+
+/* Instruction */
+#instruction-text {
+  position: absolute;
+  top: 60%;
+  color: #333;
+  width: 300px;
+  text-align: center;
+  text-transform: capitalize;
+  padding: 30px;
+  margin: 50px;
+}
+
+/* Logo */
+#logo {
+  position: absolute;
+  background-color: #c4cfa3;
+  height: 180px;
+}
+
+/* Game Over Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background: #1e1e1e;
+  color: #c4cfa3;
+  padding: 35px 50px;
+  border-radius: 16px;
+  text-align: center;
+  border: 2px solid #abb78a;
+  box-shadow:
+    0 0 15px #abb78a,
+    0 0 35px rgba(196,207,163,0.6);
+  animation: pop 0.3s ease-out;
+}
+
+.modal-content h2 {
+  font-size: 42px;
+  color: #ff5252;
+}
+
+.modal-content p {
+  font-size: 22px;
+}
+
+.modal-content button {
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  background: #abb78a;
+  border: none;
+  padding: 10px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.modal-content button:hover {
+  background: #c4cfa3;
+}
+
+.modal-content button:active {
+  transform: scale(0.95);
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes pop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
